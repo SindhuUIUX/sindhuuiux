@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corpora — Case study · Sindhu S.</title>
+<meta name="description" content="Corpora: a document intelligence workspace for staff and managers. Case study by Sindhu S., UI/UX designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the portfolio's own voice — calm, exact, evidence-led.
+   IDEA: a case study laid out like a reviewed design file: screens on the left, numbered review notes beside them.
+   PICTURE: the final Corpora screen on a deep slate stage, then annotated screens with live numbered markers.
+   COLOUR and TYPE: portfolio Slate tokens; steel-blue for evidence and markers, red/green for problem/worked; Schibsted Grotesk + Newsreader italic.
+   LAYOUT: Sindhu's own section order and copy, unchanged; 1240px column, full-width tinted bands, screen + notes split. */
+:root{color-scheme:light dark;--ease:cubic-bezier(.2,.7,.2,1);
+--bg:light-dark(#f2f3f5,#0d1117);--card:light-dark(#e5e8ed,#161b22);--card2:light-dark(#fbfcfd,#1c232c);--band:light-dark(#e9ecf0,#11161d);
+--ink:light-dark(#151b23,#eef1f5);--mute:light-dark(#596271,#9aa4b2);--line:light-dark(#d7dce3,#2a313b);
+--a1:#3c5a99;--acc:light-dark(#34508f,#9db4ea);--accbg:light-dark(#e3e9f4,#1b2740);--butter:#dde5f2;
+--h0:#151c28;--h1:#222c3c;
+--ok:light-dark(#137a4b,#5fd39a);--okbg:light-dark(#e3f4ea,#12301f);--bad:light-dark(#c62f2f,#ff8a8a);--badbg:light-dark(#fbe6e6,#3a1717);--tr:light-dark(#b45c09,#f6b36b);--trbg:light-dark(#fdf0e1,#3a2612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.serif{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
+
+/* nav */
+.nav{position:fixed;top:16px;left:max(3vw,12px);right:max(3vw,12px);z-index:20;display:flex;justify-content:space-between;pointer-events:none}
+.pill{pointer-events:auto;display:flex;gap:4px;padding:5px;background:color-mix(in srgb,var(--card2) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 24px #0000000f}
+.pill a{text-decoration:none;font-size:15px;font-weight:500;padding:9px 16px;border-radius:999px;min-height:40px;display:flex;align-items:center;transition:background .25s;white-space:nowrap}
+.pill a:hover{background:var(--card)}
+.cta{background:var(--ink)!important;color:var(--bg)!important}
+@media(max-width:640px){.pill .hide{display:none}.pill a{padding:9px 12px}}
+
+/* hero */
+.hero{background:var(--h0);color:#fff;padding:120px 0 0;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero .wrap{position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.logo i{width:26px;height:26px;border-radius:50%;border:5px solid #fff;border-right-color:transparent;position:relative;transform:rotate(45deg)}
+.logo i:after{content:"";position:absolute;right:-7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#7f9ee0}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;font-weight:600;letter-spacing:-.035em;margin:22px 0 20px;max-width:900px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#9db4ea}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:680px;color:#ffffffcc;margin:0}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;border-top:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e;padding:18px 0;margin-top:34px;font-size:15px}
+.meta b{display:block;font-weight:500;font-size:13px;color:#9db4ea;margin-bottom:4px}
+@media(max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{margin:44px auto 0;max-width:1060px;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 60px #0006;border:1px solid #ffffff1f;border-bottom:0;cursor:zoom-in}
+
+/* sections */
+section{padding:clamp(64px,8vw,112px) 0}
+section.tint{background:var(--band)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.eyebrow span{color:var(--acc)}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;font-weight:500;letter-spacing:-.025em;margin:0 0 16px;max-width:760px;text-wrap:balance}
+h3{font-size:clamp(24px,2.4vw,30px);line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0 0 12px}
+.intro{color:var(--mute);font-size:17px;max-width:640px;margin:0 0 32px}
+.intro b{color:var(--ink);font-weight:600}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.2vw,26px)}
+.card h4{margin:0 0 8px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mute)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.g3,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g5{grid-template-columns:1fr}}
+.q{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--accbg);color:var(--acc)}
+.dark{background:var(--h1);color:#fff;border-color:transparent}.dark p{color:#ffffffd9}.dark .lab{color:#9db4ea}
+.lab{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:8px;display:block}
+.hyp{background:var(--accbg);border-color:color-mix(in srgb,var(--a1) 35%,transparent)}.hyp p{color:var(--ink)}
+ul.dots{margin:6px 0 0;padding-left:18px;color:var(--mute);display:grid;gap:4px}
+
+/* journey */
+.stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.stage{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.stage.hot{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1)}
+.stage small{color:var(--acc);font-weight:600;font-size:12px}
+.stage b{font-weight:600;font-size:16px;line-height:1.2}
+.stage p{margin:0;font-size:13px;color:var(--mute);flex:1}
+.stage .q{align-self:flex-start}
+@media(max-width:1000px){.stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* research */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.qcard h4{font-size:22px;font-weight:500;margin:10px 0 14px}
+.qcard dt{font-size:13px;font-weight:600;color:var(--acc);margin-top:12px}
+.qcard dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+.qcard dd.fin{color:var(--ink);font-weight:500}
+
+/* rounds */
+.round{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.round img{border-bottom:1px solid var(--line);cursor:zoom-in;aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
+.round>div{padding:18px 20px 20px}
+.round small{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.round h4{margin:6px 0 8px}
+.round p+p{margin-top:10px}
+.round p b{color:var(--ink);font-weight:600}
+
+/* flows */
+.flow{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,30px);margin-top:28px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.fhead h4{margin:0;font-size:20px;font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;border:1.5px solid}
+.lg-ok{border-color:var(--ok)!important;background:var(--okbg)}.lg-bad{border-color:var(--bad)!important;background:var(--badbg)}.lg-no{border-style:dashed!important;border-color:var(--mute)!important}.lg-tr{border-color:var(--tr)!important;background:var(--trbg)}
+.fscroll{overflow-x:auto;padding-bottom:6px}
+.fcols{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:12px;min-width:860px}
+.fcol>small{display:block;font-size:12px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;min-height:40px}
+@media(max-width:700px){.fcols{grid-template-columns:1fr;min-width:0;gap:20px}.fcol>small{min-height:0}}
+.node{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.35;background:var(--card2);position:relative}
+.node+.node{margin-top:26px}.node+.node:before{content:"↓";position:absolute;left:50%;top:-22px;transform:translateX(-50%);color:var(--mute);font-size:13px}
+.node.ok{border-color:var(--ok);background:var(--okbg)}.node.bad{border-color:var(--bad);background:var(--badbg)}.node.no{border-style:dashed;color:var(--mute)}.node.tr{border-color:var(--tr);background:var(--trbg)}
+.stats{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.stats>small{font-size:12px;font-weight:600;color:var(--mute);display:block;margin-bottom:12px}
+.stat{background:var(--bg);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.stat strong{display:block;font-weight:600;margin:6px 0 6px}
+.stat p{margin:0;font-size:14px;color:var(--mute)}
+.hypbox{max-width:420px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+
+/* annotated screens */
+.subh{margin:clamp(56px,6vw,80px) 0 6px}
+.subp{color:var(--mute);max-width:640px;margin:0 0 30px}
+.subp .r{color:var(--bad);font-weight:500}.subp .g{color:var(--ok);font-weight:500}
+.ann{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(20px,2.6vw,32px) 0;border-top:1px solid var(--line)}
+.ann:first-of-type{border-top:0}
+@media(max-width:900px){.ann{grid-template-columns:1fr}}
+.scr{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -28px #0006;background:#fff;cursor:zoom-in}
+.mk{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;border:2px solid #fff;box-shadow:0 4px 12px #0005;transition:transform .25s var(--ease),box-shadow .25s;z-index:1}
+.mk.ok{background:#14915a}.mk.bad{background:#d33535}.mk.f{background:var(--a1)}
+.mk.on{transform:scale(1.3);box-shadow:0 0 0 6px color-mix(in srgb,var(--a1) 35%,transparent),0 4px 12px #0005}
+@media(max-width:600px){.mk{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:10px;border-width:1.5px}}
+.notes small{font-size:13px;font-weight:600;color:var(--acc)}
+.notes h4{font-size:clamp(21px,2vw,26px);line-height:1.2;font-weight:500;letter-spacing:-.015em;margin:6px 0 16px}
+.note{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:8px 10px;margin:0 -10px;border-radius:12px;transition:background .25s}
+.note.on{background:var(--card)}
+.note .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;margin-top:1px}
+.note .n.ok{background:#14915a}.note .n.bad{background:#d33535}.note .n.f{background:var(--a1)}
+.note p{margin:0;font-size:15px;color:var(--mute)}.note p b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.tag.bad{background:var(--badbg);color:var(--bad)}.tag.ok{background:var(--okbg);color:var(--ok)}
+.fx{grid-column:2;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.fx .tag{margin:0}
+
+/* principles */
+.pr .card{display:flex;flex-direction:column;gap:6px}
+.pr small{color:var(--acc);font-weight:600}
+.pr b{font-weight:600;line-height:1.25}
+.pr p{font-size:14px;flex:1}
+.pr .q{align-self:flex-start;margin-top:8px}
+
+/* before / after */
+.ba{margin-top:40px}
+.ba h4{font-size:22px;font-weight:500;margin:0 0 14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pair figure{margin:0}
+.pair .tag{margin-bottom:10px}
+.pair .tag.f{background:var(--accbg);color:var(--acc)}
+.pair img{border-radius:12px;border:1px solid var(--line);box-shadow:0 16px 40px -26px #0006;cursor:zoom-in;aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%;background:#fff}
+.pair figcaption{color:var(--mute);font-size:15px;margin-top:10px}
+.ba>p{color:var(--mute);max-width:640px;margin:16px 0 0}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;background:var(--card2);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.tbl th{text-align:left;font-weight:500;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:8px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}.st.no{background:var(--card);color:var(--mute)}.st.pa{background:var(--trbg);color:var(--tr)}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:4px 0}.tbl td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:500}}
+
+/* end */
+.next{background:var(--h0);color:#fff;border-radius:24px;padding:clamp(32px,5vw,64px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.next h2{color:#fff;margin:0}
+.next p{color:#ffffffb3;margin:10px 0 0;max-width:520px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:var(--h0);text-decoration:none;font-weight:500;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gh{background:#ffffff1a;color:#fff;border:1px solid #ffffff40}
+.btn:focus-visible,a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #7f9ee0;outline-offset:2px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:32px 0 40px;color:var(--mute);font-size:14px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:#0b0f16f2;display:none;place-items:center;padding:clamp(10px,3vw,40px);cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:100%;width:auto;max-width:100%;border-radius:8px;box-shadow:0 30px 80px #000a}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:22px;cursor:pointer}
+
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 65%,transparent);pointer-events:none;z-index:60;opacity:0;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background-color .3s,opacity .3s,border-color .3s}
+#cur.on{opacity:1}#cur.dk{border-color:#ffffffa6}
+#cur.link{width:62px;height:62px;margin:-31px 0 0 -31px;background:color-mix(in srgb,var(--a1) 18%,transparent);border-color:var(--a1)}#cur.dk.link{background:#ffffff1f;border-color:#fff}
+#cur.zoom{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:var(--a1);background:color-mix(in srgb,var(--a1) 10%,transparent)}
+#cur.zoom:after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:var(--a1);font-size:22px}
+#cur.down{width:24px;height:24px;margin:-12px 0 0 -12px}
+
+.rv{transition:opacity .8s var(--ease),transform .8s var(--ease)}.js .rv:not(.in){opacity:0;transform:translateY(22px)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.js .rv:not(.in){opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<script>try{if(localStorage.getItem("mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/mono.css">
+<script src="js/mode.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <nav class="pill" aria-label="Main"><a href="index.html">Home</a><a href="index.html#flagship">Work</a><a class="hide" href="index.html#about">About</a></nav>
+  <nav class="pill" aria-label="Actions"><a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a></nav>
+</header>
+
+<main id="top">
+  <div class="hero" data-wm="evidence">
+    <div class="wrap">
+      <div class="logo"><i aria-hidden="true"></i>Corpora</div>
+      <div class="stl" style="margin-top:16px"><span class="status ship">Real project</span><span class="status re">Redesigned for NDA</span></div>
+      <h1>From a pile of documents to a decision you can <em>defend.</em></h1>
+      <p class="lede">Corpora is a document intelligence workspace for staff and managers. It opens every source on a short cited brief, keeps the scope of each question in view, shows the exact sentence behind every answer, and lets you pass answers on with their evidence.</p>
+      <div class="meta"><div><b>Role</b>UI/UX Designer</div><div><b>Timeline</b>4 Months</div><div><b>Platform</b>Web app, desktop first, Mobile</div><div><b>Users</b>Staff and managers inside an organisation</div></div>
+      <img class="shot zoom" src="cs/corpora/f-verify.jpg" width="1728" height="1117" alt="Corpora final design: an answer with numbered citations beside the source panel, open on the highlighted passage">
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv"><span>01</span>Context · Overview</p>
+      <h2 class="rv">Turning a document chat into a tool people can trust.</h2>
+      <div class="g3 rv" style="margin-top:28px">
+        <div class="card"><h4>The Problem</h4><p>Staff and managers read policies and contracts only when something goes wrong. AI tools can answer questions, but people don’t know where to start and can’t easily check the answer.</p></div>
+        <div class="card"><h4>What I did</h4><p>Designed Corpora over three rounds, from a document manager to a chat that opens on a cited brief. Iteration 1 and the final design are shown in depth.</p></div>
+        <div class="card"><h4>The result</h4><p>A source now opens on what matters, every answer shows the sentence it came from, and answers can be shared with their evidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <p class="eyebrow rv"><span>02</span>Context · Users and journey</p>
+      <h2 class="rv">Two kinds of user, seven stages, four questions</h2>
+      <div class="g2 rv" style="margin-top:28px">
+        <div class="card"><h4>Staff</h4><p>Read policies, contracts and client standards to do their job. They need a fast answer they can trust and quote.</p></div>
+        <div class="card"><h4>Managers</h4><p>Responsible for what the documents say. They need to know what changed, where documents disagree, and to pass the right answer to their team.</p></div>
+      </div>
+      <div class="stages rv" id="stages"></div>
+      <p class="intro rv" style="margin:0">Each research question lands on a stage. The two highlighted carry the most weight: people <b>don't know where to start</b> (Q1) and find it <b>hard to trust</b> the answer (Q3). The research next looks at how existing tools handle each stage.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv"><span>03</span>Context · Research and plan</p>
+      <h2 class="rv">The tools could answer. The work around the answer was missing.</h2>
+      <p class="intro rv">I compared six tools (AskYourPDF, NotebookLM, ChatPDF, docAnalyzer, Linkly AI and Humata AI) and walked each through the seven-stage journey above. They all handle the basics. The gaps showed up before and after the answer, and they came down to four questions staff and managers ask.</p>
+      <div class="card rv"><h4>Table stakes: what all six already do</h4><div class="chips"><span>Upload, many formats</span><span>AI summary</span><span>Chat with a document</span><span>Source citations</span><span>Comparison</span><span>OCR</span><span>Team workspace</span></div></div>
+      <div class="g2 rv" id="qs" style="margin-top:16px"></div>
+      <div class="g2 rv" style="margin-top:16px">
+        <div class="card dark"><span class="lab">OPPORTUNITY</span><p>Help staff and managers start from what matters, ask with a clear scope, check every claim in place, and pass answers on with their evidence.</p></div>
+        <div class="card hyp"><span class="lab">PRODUCT HYPOTHESIS</span><p>If a source opens on a cited brief, its scope is always visible, and every claim shows its sentence beside it, then people will find what matters faster and trust answers enough to share them.</p></div>
+      </div>
+      <div class="g2 rv" style="margin-top:16px">
+        <div class="card"><h4>What this is based on</h4><ul class="dots"><li>A teardown of six tools across the seven journey stages</li><li>The product requirements document</li><li>Design reviews after each round</li></ul></div>
+        <div class="card"><h4>Still assumptions</h4><ul class="dots"><li>The four questions come from desk research, not interviews</li><li>Iteration 1’s problems were found in review, not in testing</li><li>Targets in Success metrics are proposals until tested</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <p class="eyebrow rv"><span>04</span>Process · Three rounds</p>
+      <h2 class="rv">Three rounds, two shown in depth</h2>
+      <p class="intro rv">Each round answered a problem the previous one exposed. Iteration 1 and the final design are shown screen by screen; the first concept is summarised.</p>
+      <div class="g3 rv">
+        <div class="card round"><img class="zoom" src="cs/corpora/concept.jpg" width="1765" height="960" alt="Concept: document manager dashboard" loading="lazy"><div><small>SUMMARISED</small><h4>Concept: document manager</h4><p>Dashboards of counts, a four-step upload wizard, chat as one tab among many.</p><p><b>Dropped:</b> it answered “how many?”, not “what matters?”</p></div></div>
+        <div class="card round"><img class="zoom" src="cs/corpora/i1-start.jpg" width="1764" height="961" alt="Iteration 1: focused chat start screen" loading="lazy"><div><small>SHOWN IN DEPTH</small><h4>Iteration 1: focused chat</h4><p>Chat moved to the centre, scoped to one document or collection, with labelled citations.</p><p><b>Kept:</b> chat at the centre.<br><b>Fixed next:</b> blank start, hidden sources.</p></div></div>
+        <div class="card round"><img class="zoom" src="cs/corpora/f-verify.jpg" width="1728" height="1117" alt="Final design: answer with source panel" loading="lazy"><div><small>SHOWN IN DEPTH</small><h4>Final design</h4><p>A cited brief first, sources beside the answer, compare by asking, and sharing with evidence.</p><p><b>Kept:</b> ready for usability testing.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv"><span>05</span>Process · Iteration 1 · A focused chat</p>
+      <div class="split rv">
+        <div><h2>Better answers, but people still had to know what to ask</h2><p class="intro" style="margin:0">Iteration 1 is a source-scoped chat. Choose one document or one collection, ask, and get structured answers with labelled citations.</p></div>
+        <div class="card hyp hypbox"><span class="lab">HYPOTHESIS</span><p>If people choose exactly what to ask about and see page-level citations on every answer, they will reach a trustworthy answer without reading the whole document.</p></div>
+      </div>
+      <div class="flow rv" id="flow1"></div>
+      <h3 class="subh rv">The screens, annotated</h3>
+      <p class="subp rv">Numbers match the notes beside each screen.</p>
+      <div id="ann1"></div>
+      <div class="g2 rv" style="margin-top:24px">
+        <div class="card"><h4>Kept for the final design</h4><p>Explicit source scope, chats tagged with their sources, labelled citations, key points, suggested questions, the highlighted passage, page thumbnails and a clearly named scope.</p></div>
+        <div class="card dark"><span class="lab" style="font-size:17px;font-weight:600">What pushed the final design</span><p>Chat was right as the centre, and Iteration 1 made progress on Q2 and Q3. Q1 and Q4 were still open: a blank start, sources hidden behind modals, and nowhere to go after the answer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <p class="eyebrow rv"><span>06</span>Process · What it taught</p>
+      <h2 class="rv">What Iteration 1 taught: five principles</h2>
+      <p class="intro rv">Each answers a problem found in Iteration 1 and maps back to a research question. The final design was built on them.</p>
+      <div class="g5 pr rv" id="pr"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv"><span>07</span>Process · Final design</p>
+      <h2 class="rv">Brief first, evidence beside, action after</h2>
+      <p class="intro rv">Chat stays at the centre. What changes is what surrounds it: a brief before the first question, the source beside every answer, and a next step on everything.</p>
+      <div class="flow rv" id="flow2"></div>
+      <h3 class="subh rv">The screens, annotated</h3>
+      <p class="subp rv">Each blue number matches a note beside the screen. Under a note, <span class="r">red tags</span> name the Iteration 1 problem it fixes, and <span class="g">green tags</span> what it keeps.</p>
+      <div id="ann2"></div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <p class="eyebrow rv"><span>08</span>Outcome · Before and after</p>
+      <h2 class="rv">Iteration 1 against the final design</h2>
+      <p class="intro rv">The final design put the principles into screens: briefs, side-panel sources and compare in chat. These are the three biggest changes, shown against Iteration 1.</p>
+      <div id="ba"></div>
+      <h3 class="subh rv" style="margin-bottom:20px">Coverage of the seven stages</h3>
+      <table class="tbl rv"><thead><tr><th>Stage</th><th>Iteration 1</th><th>Final design</th></tr></thead><tbody id="cov"></tbody></table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv"><span>09</span>Learnings</p>
+      <h2 class="rv">What I learned</h2>
+      <div class="g3 rv" style="margin-top:28px">
+        <div class="card"><h4>An answer isn't the end of the job</h4><p>Iteration 1 answered questions well, but people still had to know what to ask and work out what to do next.</p></div>
+        <div class="card"><h4>Trust is a layout problem</h4><p>Citations only build trust when the answer and its source are on screen together, on the right page.</p></div>
+        <div class="card"><h4>Cutting is part of the design</h4><p>An earlier version turned findings into tasks with owners and due dates. It added a concept people had to learn, so I replaced it with sharing the answer and its sources.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a class="nextp rv" href="designsystem.html" aria-label="Next project: Design System">
+      <div class="np-tx"><span class="np-lab">Next project<em class="np-st">Concept · Personal project</em></span><h3>Design System: <em>Component</em> Library</h3><p>My own design system in Figma: tokens, foundations and components you can try out.</p><span class="np-go">View case study <i>→</i></span></div>
+      <div class="np-img"><img src="cs/next/designsystem.jpg" width="1200" height="800" alt="" loading="lazy"></div>
+    </a>
+    <p class="np-all"><a href="index.html#flagship">← All projects</a></p>
+    <div class="next rv">
+      <div><h2>Let's talk.</h2><p>I'm looking for a product design role. If you're hiring, or just want to talk about this work, email me or find me on LinkedIn.</p></div>
+      
+    </div>
+    <footer><span>© 2026 Sindhu S. · Coimbatore, India</span><nav><a href="https://www.linkedin.com/in/sindhu-sasikumar-831956189/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:designsanstructure@gmail.com">Email</a><a href="#top">Back to top ↑</a></nav></footer>
+  </div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screen"><button type="button" aria-label="Close">×</button><img alt=""></div>
+<div id="cur" aria-hidden="true"></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* journey */
+const ST=[['01','Upload','"Can I upload this file?"','Q2'],['02','Process','"Is it ready yet?"',''],['03','Understand','"What should I pay attention to?"','Q1',1],['04','Explore','"I need more about this."','Q2'],['05','Verify','"Where did this come from?"','Q3',1],['06','Compare / Extract','"What changed?"','Q4'],['07','Take action','"What should I do next?"','Q4']];
+$('#stages').innerHTML=ST.map(([n,t,q,k,h])=>`<div class="stage${h?' hot':''}"><small>${n}</small><b>${t}</b><p>${q}</p>${k?`<span class="q">${k}</span>`:''}</div>`).join('');
+
+/* questions */
+const QS=[['Q1','“Where do I start?”','Most tools open on an empty chat. People must already know the right question, and the important parts of a long policy stay buried.','Read the source first, and lead with what matters before anyone types.','Picking a source opens a cited brief; suggested questions come from its findings.'],
+['Q2','“What am I asking about?”','With many documents, it\'s easy to lose track of which file or collection an answer came from, and choosing one often takes several steps.','Make the scope visible at all times, and quick to change.','The source sits in the question box; collections open in place; uploads inherit the collection\'s access.'],
+['Q3','“Can I trust this?”','Citations are often bare page numbers or open in a separate view, and some tools mix web results into document answers.','Put the exact sentence beside the claim it supports, and answer from documents only.','Numbered citations in the sentence; the source panel opens on the cited passage; no web scope.'],
+['Q4','“What do I do with the answer?”','Answers end in the chat. Comparing versions is a separate tool, and passing an answer on means copy-paste without its sources.','Let an answer become a comparison, a table, or something to share, with its evidence attached.','Compare and extract inside the chat; Share sends the cited passages and respects collection access.']];
+$('#qs').innerHTML=QS.map(([q,t,a,b,c])=>`<div class="card qcard"><span class="q">${q}</span><h4>${t}</h4><dl style="margin:0"><dt>What we saw</dt><dd>${a}</dd><dt>The plan</dt><dd>${b}</dd><dt>In the final design</dt><dd class="fin">${c}</dd></dl></div>`).join('');
+
+/* flows */
+const F1={title:'Iteration 1 user flow',legend:[['ok','Worked'],['bad','Pain point'],['no','Not in this round']],cols:[
+ ['01 UPLOAD',[['no','Not part of this round']]],['02 PROCESS',[['no','Not part of this round']]],['03 UNDERSTAND',[['bad','Empty state: "Start a conversation"']]],
+ ['04 EXPLORE',[['','New chat, then a modal'],['ok','Pick "Document" or "Collection"'],['bad','Second modal to browse a collection'],['ok','Answer with key points']]],
+ ['05 VERIFY',[['ok','Page and section on every chip'],['bad','Six chips on a short answer'],['bad','Preview modal covers the answer'],['bad','Opens on page 1, not the cited page']]],
+ ['06 COMPARE/ EXTRACT',[['no','Extract: no screen']]],['07 TAKE ACTION',[['bad','Export is the only action']]]],
+ stats:[['4 clicks','to start a chat with a collection','New chat, Collection, pick one, Start chat. Browsing its files opens a second modal.'],['0 findings','before the first question','The first screen is an empty chat, so people still have to know what to ask.'],['1 click','hides the answer','Opening a source covers the chat with a modal, starting on page 1.']]};
+const F2={title:'Final design user flow',legend:[['ok','Works'],['tr','Trade-off accepted']],cols:[
+ ['01 UPLOAD',[['ok','Drop files where you pick sources'],['ok','Access comes from the collection']]],['02 PROCESS',[['ok','Progress on Home; summary first'],['ok','Failures say why and how to fix']]],
+ ['03 UNDERSTAND',[['ok','Pick a source, land on its brief'],['ok','Findings grouped by question'],['ok','Brief stays one click away in chat']]],['04 EXPLORE',[['ok','Suggested questions from findings'],['ok','Ask, scoped to the source']]],
+ ['05 VERIFY',[['ok','Numbered citations in the sentence'],['ok','Source opens beside the answer'],['tr','Panel narrows the chat column']]],['06 COMPARE/ EXTRACT',[['ok','"Compare with 2025" from any answer'],['ok','Cited table in the conversation']]],
+ ['07 TAKE ACTION',[['ok','Share an answer with its sources'],['ok','Export as PDF or CSV'],['tr','More controls on each answer']]]],
+ stats:[['2 clicks','to start a chat with a collection','Source chip, then the collection. Zero when the last source is reused.'],['5 findings','before the first question','Picking a source opens its brief: what changed, where documents differ, and what isn\'t covered.'],['0 hidden','answers while checking a source','The source opens beside the answer, on the cited page, with the sentence highlighted.']]};
+const flow=f=>`<div class="fhead"><h4>${f.title}</h4><div class="legend">${f.legend.map(([c,t])=>`<span><i class="lg-${c}"></i>${t}</span>`).join('')}</div></div>
+<div class="fscroll"><div class="fcols">${f.cols.map(([h,ns])=>`<div class="fcol"><small>${h}</small>${ns.map(([c,t])=>`<div class="node ${c}">${t}</div>`).join('')}</div>`).join('')}</div></div>
+<div class="stats"><small>WHAT THIS FLOW SHOWS</small><div class="g3">${f.stats.map(([a,b,c])=>`<div class="stat"><b>${a}</b><strong>${b}</strong><p>${c}</p></div>`).join('')}</div></div>`;
+$('#flow1').innerHTML=flow(F1);$('#flow2').innerHTML=flow(F2);
+
+/* annotated screens: marker [label, kind, x%, y%]; note [label, kind, tagText, html, fixes[[kind,text]]] */
+const A1=[
+ {img:'i1-start',w:1764,h:961,cap:'Start',t:'A clean start, but still an empty chat',m:[['2','ok',15.4,33.4],['1','bad',59.6,61.9]],
+  n:[['1','bad','Problem','<b>Still chat-first.</b> "Start a conversation" is the first thing people see, with nothing about what the source contains.'],['2','ok','Worked','<b>History with sources.</b> Each chat is tagged with the collection or file it used.']]},
+ {img:'i1-choose',w:1765,h:975,cap:'Choose a source',t:'Clear scope, wrong words',m:[['1','bad',35.2,14.4],['2','ok',35.2,25.5]],
+  n:[['1','bad','Problem','<b>Permissions copy.</b> "Choose access scope" and "Give full application access" describe access control, not choosing a source.'],['2','ok','Worked','<b>Explicit source.</b> One document or one collection, so people know what the answer draws on.']]},
+ {img:'i1-browse',w:1765,h:961,cap:'Browse a collection',t:'A modal on a modal',m:[['1','bad',36.2,24.4]],
+  n:[['1','bad','Problem','<b>Nested and read-only.</b> Viewing a collection\'s files opens a second modal, and nothing in it can be picked.']]},
+ {img:'i1-ask-doc',w:1764,h:961,cap:'Ask a document',t:'Better answers, noisier evidence',m:[['1','bad',38.6,39.6],['2','bad',73.8,18.7],['3','bad',92.2,11.7],['4','ok',40.0,70.9],['5','ok',38.2,59.1],['6','ok',33.7,91.1]],
+  n:[['1','bad','Problem','<b>Too many chips.</b> A two-sentence answer carries six citations, two of them for the same page.'],['2','bad','Problem','<b>Web answers still possible.</b> The search scope menu can reach beyond the documents.'],['3','bad','Problem','<b>Export is the only action.</b> No compare, no extract, no way to send an answer to a colleague.'],['4','ok','Worked','<b>Labelled citations.</b> "Page 14 · Leave eligibility" says where and what.'],['5','ok','Worked','<b>Key points.</b> Bold labels make answers quick to scan.'],['6','ok','Worked','<b>Suggested questions</b> help people who don\'t know what to ask, though one is listed twice.']]},
+ {img:'i1-ask-col',w:1764,h:961,cap:'Ask a collection',t:'The collection is named everywhere',m:[['1','ok',34.1,93.6],['2','ok',77.5,21.7]],
+  n:[['1','ok','Worked','<b>Scope you can see.</b> The header names Company Policies and the box reads "Ask a question about this collection…".'],['2','ok','Worked','<b>Documents in a side panel.</b> Seeing the collection without leaving the chat. It doesn\'t show which files were cited.']]},
+ {img:'i1-verify',w:1765,h:963,cap:'Verify',t:'Checking a source still hides the answer',m:[['1','bad',29.7,9.7],['3','ok',31.4,22.7],['2','ok',42.7,57.9]],
+  n:[['1','bad','Problem','<b>Modal over the chat.</b> Opening a source covers the very answer you\'re checking.'],['2','ok','Worked','<b>Highlighted passage.</b> Still the strongest trust signal.'],['3','ok','Worked','<b>Thumbnails and zoom.</b> Moving around a long document is easy once you\'re in it.']]}];
+const R='bad',G='ok';
+const A2=[
+ {img:'f-home-first',cap:'Home · first visit',t:'No source chosen yet',m:[['1',32.1,22.7],['2',32.6,17.0],['3',31.7,28.3]],
+  n:[['1','<b>No source yet, and it says so.</b> On a first visit the chip reads “Choose a source”. After that, Corpora preselects the last source you used.',[[R,'Empty chat first']]],['2','<b>The box tells you the next step.</b> Pick a document or collection, then ask.'],['3','<b>Typing first still works.</b> Corpora suggests the best-matching source before the question is sent.']]},
+ {img:'f-home-return',cap:'Home · returning',t:'Start from your last source',m:[['1',31.8,22.9],['2',31.8,41.2],['3',64.8,53.2]],
+  n:[['1','<b>Source in the question box.</b> Choosing what to ask about is one click, and the last source is remembered.',[[R,'Collection in a second modal'],[R,'Access-control wording']]],['2','<b>Your sources, summarised.</b> Each source shows one calm line from its brief and opens straight to it. Recent chats stay in the sidebar, so nothing is listed twice.',[[G,'Explicit source']]],['3','<b>Failures explain themselves.</b> The cause and the fix, in plain words.']]},
+ {img:'f-choose',cap:'01 Upload · Choose a source',t:'Pick a source without leaving the page',m:[['1',32.4,28.8],['2',32.9,66.9],['3',61.8,89.8]],
+  n:[['1','<b>One search, no setup step.</b> Documents and collections in one list, filtered by type instead of an “access scope” choice.',[[R,'Collection in a second modal'],[R,'Access-control wording']]],['2','<b>Collections open in place.</b> Ask the whole collection or one file, without a second modal.',[[R,'Collection in a second modal']],[[G,'Explicit source']]],['3','<b>Upload where you choose sources.</b> Files join the collection and inherit its access.']]},
+ {img:'f-brief',cap:'03 Understand',t:'Land on a brief, not a blank chat',m:[['1',33.1,11.9],['2',33.1,30.9],['3',69.7,39.3],['4',33.5,73.0]],
+  n:[['1','<b>A cited brief first.</b> A summary with numbered sources before any question.',[[R,'Empty chat first']]],['2','<b>Grouped by question.</b> What changed, what has a date, where documents differ, and what isn\'t covered.'],['3','<b>Ask or share any finding.</b> Follow it up yourself, or send it to a colleague with its sources.',[[R,'Export was the only action']]],['4','<b>The box matches the source.</b> "Ask about Company Policies…"',[[G,'Scope named in the box']]]]},
+ {img:'f-docs',cap:'03 Understand · Documents',t:'See what the brief was read from',m:[['1',79.0,5.2],['2',77.8,27.3],['3',77.3,59.1],['4',94.3,35.7],['5',88.8,96.5]],
+  n:[['1','<b>Documents, one click from the brief.</b> They open in the side panel, like sources, so the brief stays readable.',[[G,'Documents panel']]],['2','<b>See what the brief was built on.</b> Cited files come first, with how many findings each one backs.'],['3','<b>Status in plain sight.</b> Files still being read show their progress instead of failing quietly.'],['4','<b>Ask one document.</b> Narrow the scope from a collection to a single file in one click.',[[G,'Explicit source']]],['5','<b>Add documents here.</b> New files join this collection and inherit its access.']]},
+ {img:'f-verify',cap:'04 Explore · 05 Verify',t:'Every claim, one click from its sentence',m:[['1',17.6,20.0],['2',32.4,28.9],['3',67.5,13.7],['4',86.0,94.8],['5',16.9,49.5],['6',15.9,28.0]],
+  n:[['1','<b>The brief folds away, not off.</b> Once you ask, it shrinks to one line above the conversation. One click brings it back.'],['2','<b>Numbered citations in the sentence,</b> so you see which claim each source supports.',[[R,'Too many citation chips']]],['3','<b>Source beside the answer.</b> The panel opens on the cited sentence, highlighted, and the answer stays visible.',[[R,'Source modal hid the answer'],[R,'Preview opened on page 1']],[[G,'Highlighted passage']]],['4','<b>Every page, with the evidence marked.</b> A page strip under the source highlights the cited page and numbers the other cited pages. Any page is one click away.',[[G,'Page thumbnails']]],['5','<b>Answers lead somewhere.</b> Share with sources, compare, or extract to a table.',[[R,'Export was the only action']]],['6','<b>Documents only.</b> Each answer names its document; there is no web scope.',[[R,'Web answers']]]]},
+ {img:'f-brief-chat',cap:'03 Understand · while chatting',t:'The brief stays one click away',m:[['1',81.2,4.6],['2',67.0,9.6],['3',66.9,24.1],['4',90.6,96.1]],
+  n:[['1','<b>Brief in the header,</b> with its finding count, on every chat about this source.',[[R,'Empty chat first']]],['2','<b>Opens beside the chat,</b> in the same panel sources use, so the conversation stays in view.'],['3','<b>Each finding is cited and askable.</b> “Ask” turns it into the next question.',[[G,'Labelled citations']]],['4','<b>Full brief one click away,</b> for the complete list and summary.']]},
+ {img:'f-compare',cap:'06 Compare / Extract',t:'Compare by asking',m:[['1',49.1,15.3],['2',16.7,32.6],['3',66.1,7.7],['4',17.1,61.2]],
+  n:[['1','<b>Compare by asking.</b> No separate tool, no dropdowns.',[[R,'Export was the only action']]],['2','<b>Every cell cited.</b> Each value has its own source number.'],['3','<b>Both versions side by side.</b> Removed wording in red, new wording in green.',[[G,'Highlighted passage']]],['4','<b>Share or export the result,</b> with every source attached.',[[R,'Export was the only action']]]]},
+ {img:'f-share',cap:'07 Take action',t:'Send it to the person who needs it',m:[['1',17.3,38.0],['2',16.9,61.8],['3',19.0,75.5]],
+  n:[['1','<b>Share in place,</b> from the answer you\'re looking at.',[[R,'Export was the only action']]],['2','<b>Sources travel with it.</b> The colleague gets the table and all 9 cited passages, not a pasted summary.'],['3','<b>Access is respected.</b> Sharing follows the collection\'s permissions; anyone without access is asked to request it.']]}];
+
+const fx=list=>list&&list.length?`<div class="fx">Fixes from Iteration 1: ${list.map(([k,t])=>`<span class="tag ${k}">${t}</span>`).join('')}</div>`:'';
+const ann=(s,i,fin)=>{
+  const W=s.w||1728,H=s.h||1117;
+  const marks=s.m.map((m,j)=>fin?`<span class="mk f" data-k="${j}" style="left:${m[1]}%;top:${m[2]}%">${m[0]}</span>`:`<span class="mk ${m[1]}" data-k="${j}" style="left:${m[2]}%;top:${m[3]}%">${m[0]}</span>`).join('');
+  const notes=s.n.map((n,j)=>fin
+    ?`<div class="note" data-k="${j}"><span class="n f">${n[0]}</span><p>${n[1]}</p>${fx(n[2])}${fx(n[3])}</div>`
+    :`<div class="note" data-k="${j}"><span class="n ${n[1]}">${n[0]}</span><div><span class="tag ${n[1]}">${n[2]}</span><p>${n[3]}</p></div></div>`).join('');
+  return `<div class="ann rv"><div class="scr zoom" data-src="cs/corpora/${s.img}.jpg"><img src="cs/corpora/${s.img}.jpg" width="${W}" height="${H}" alt="${s.cap}: ${s.t}" loading="lazy">${marks}</div><div class="notes"><small>${s.cap}</small><h4>${s.t}</h4>${notes}</div></div>`};
+$('#ann1').innerHTML=A1.map((s,i)=>ann(s,i,false)).join('');
+$('#ann2').innerHTML=A2.map((s,i)=>ann(s,i,true)).join('');
+/* link marker and note by position in list */
+document.querySelectorAll('.ann').forEach(a=>{
+  const mks=[...a.querySelectorAll('.mk')],nts=[...a.querySelectorAll('.note')],lab=n=>n.querySelector('.n').textContent;
+  const mFor=j=>{const l=lab(nts[j]),m=mks.filter(x=>x.textContent===l);return m.length?m:[mks[j]].filter(Boolean)};
+  const nFor=m=>{const n=nts.filter(x=>lab(x)===m.textContent);return n.length?n:[nts[mks.indexOf(m)]].filter(Boolean)};
+  nts.forEach((n,j)=>{n.addEventListener('pointerenter',()=>{n.classList.add('on');mFor(j).forEach(m=>m.classList.add('on'))});n.addEventListener('pointerleave',()=>{n.classList.remove('on');mFor(j).forEach(m=>m.classList.remove('on'))})});
+  mks.forEach(m=>{m.addEventListener('pointerenter',()=>{m.classList.add('on');nFor(m).forEach(n=>n.classList.add('on'))});m.addEventListener('pointerleave',()=>{m.classList.remove('on');nFor(m).forEach(n=>n.classList.remove('on'))})});
+});
+
+/* principles */
+const PR=[['01','Start from findings.','Picking a source opens its brief, never an empty chat.','Q2'],['02','Blue means evidence.','Citations and sources are the only blue; actions are black.','Q3'],['03','Sources sit beside answers.','Checking a claim never hides it.','Q3'],['04','Every answer leads somewhere.','Ask more, compare, extract or share.','Q4'],['05','Fewer steps, no stacked modals.','Choose and upload in one place.','Q2']];
+$('#pr').innerHTML=PR.map(([n,b,p,q])=>`<div class="card"><small>${n}</small><b>${b}</b><p>${p}</p><span class="q">${q}</span></div>`).join('');
+
+/* before / after */
+const BA=[['Starting','i1-start',1764,961,'f-home-return',1728,1117,'an empty chat that waits for a question.','Home opens with the last source already chosen.','The empty state asked people to know what to ask. Home now opens with the last source already chosen, suggested questions and a short summary of each source; one click opens its brief.'],
+['Choosing a collection','i1-browse',1765,961,'f-choose',1728,1117,'A second modal to see what\'s inside.','One search; collections open in place.','Four clicks and a nested modal became two clicks in one panel, which also takes uploads.'],
+['Checking a source','i1-verify',1765,963,'f-verify',1728,1117,'a modal covers the answer and starts on page 1.','the cited page opens beside the answer.','The sentence behind each claim is highlighted on the right page, and the answer stays readable while you check it.']];
+$('#ba').innerHTML=BA.map(([t,a,aw,ah,b,bw,bh,ca,cb,p])=>`<div class="ba rv"><h4>${t}</h4><div class="pair"><figure><span class="tag bad">Iteration 1</span><img class="zoom" src="cs/corpora/${a}.jpg" width="${aw}" height="${ah}" alt="Iteration 1: ${t}" loading="lazy"><figcaption>${ca}</figcaption></figure><figure><span class="tag f">Final design</span><img class="zoom" src="cs/corpora/${b}.jpg" width="${bw}" height="${bh}" alt="Final design: ${t}" loading="lazy"><figcaption>${cb}</figcaption></figure></div><p>${p}</p></div>`).join('');
+
+/* coverage */
+const CV=[['Upload','no','Not covered','','Drop files where you pick sources'],['Process','no','Not covered','','Live progress; failures say why'],['Understand','bad','Missing','Empty chat','Cited brief with grouped findings'],['Explore','ok','Covered','Focused chat, explicit source','Chat with questions from findings'],['Verify','pa','Partial','Modal, starts on page 1','Side panel on the cited sentence'],['Compare / Extract','bad','Missing','None','Cited table in the conversation'],['Take action','bad','Missing','Export only','Share or export any answer with its sources']];
+$('#cov').innerHTML=CV.map(([s,k,l,a,b])=>`<tr><td>${s}</td><td data-l="Iteration 1"><span class="st ${k}">${l}</span>${a}</td><td data-l="Final design"><span class="st ok">Covered</span>${b}</td></tr>`).join('');
+
+/* lightbox */
+const lb=$('#lb'),lbi=lb.querySelector('img');let last=null;
+const open=src=>{last=document.activeElement;lbi.src=src;lb.classList.add('on');lb.querySelector('button').focus()};
+const close=()=>{lb.classList.remove('on');lbi.removeAttribute('src');if(last)last.focus()};
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z&&!e.target.closest('.mk')){open(z.dataset.src||z.getAttribute('src'))}});
+lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+document.querySelectorAll('.zoom').forEach(z=>{z.tabIndex=0;z.setAttribute('role','button');z.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();open(z.dataset.src||z.getAttribute('src'))}})});
+
+/* cursor */
+const cur=$('#cur');
+if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  let mx=-100,my=-100,cx=-100,cy=-100;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.classList.add('on');const t=e.target;
+    const lk=t.closest&&t.closest('a,button'),zm=!lk&&t.closest&&t.closest('.zoom');
+    cur.classList.toggle('link',!!lk);cur.classList.toggle('zoom',!!zm);cur.classList.toggle('dk',!!(t.closest&&t.closest('.hero,.next,.dark,.lb')))},{passive:true});
+  document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+  addEventListener('pointerdown',()=>cur.classList.add('down'));addEventListener('pointerup',()=>cur.classList.remove('down'));
+  const mv=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(mv)};mv();
+}
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
